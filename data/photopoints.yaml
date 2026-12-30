@@ -165,7 +165,7 @@
       lat: -10.534849489012732
       lon: -75.99294201797922
       text: |-
-        Llamas grazing Wet Puna grassland at 14,000' dominated by alpaca fescue in the central Peruvian Andes.
+        Llamas grazing Wet Puna grassland at 14,000' just west of Huagaruncho. In regions with long histories of grazing and continuous grazing pressure, plant communities develop a distinct two-strata physiognomy. The upper stratum is comprised of plants that receive little to no use whereas the lower stratum is maintained by relatively frequent defoliation. In most cases, different species form each of the strata and the growth form and functional traits of each species reinforces the distinction. This phenomenon is observed everywhere from high-elevation, cold climates to subtropical coastal climates. \n\nNote the relatively even distribution of upper and lower strata here, maintained by moderate grazing pressure from llamas and alpacas kept by local campesinos. The large tussocks dominating the upper stratum are alpaca fescue, a native bunchgrass and one of the most conspicuous species of the central Peruvian Andes. 
     - image: images/vicuna_chiric.webp
       ecoregion:
       elevation: 14500
@@ -182,7 +182,7 @@
       ecoregion:
       elevation: 15500
       text: |-
-        Alpacas and horses graze high elevation puna grassland in southern Peru. In regions with long histories of grazing and continuous grazing pressure, plant communities develop a distinct two-strata physiognomy. The upper stratum is comprised of plants that receive little to no use whereas the lower stratum is maintained by relatively frequent defoliation. In most cases, different species form each of the strata and the growth form and functional traits of each species reinforces the distinction. This phenomenon is observed everywhere from high-elevation, cold climates to subtropical coastal climates. Here the grazing pressure is high and there is almost no upper stratum. The plant community has taken on the appearance of a grazing lawn.
+        Alpacas and horses graze high elevation puna grassland in southern Peru. Here the grazing pressure is high and there is almost no upper stratum. The plant community has taken on the appearance of a grazing lawn.
 
 - name: Argentine Mesopotamia
   lat: -31.525224254928727
@@ -270,7 +270,7 @@
       ecoregion: Rough Fescue Prairie
       elevation: 4000
       text: |-
-        One of several island ranges in central Montana, the Bears Paw Mountains (often referred to as the Bear Paws by locals) support relict rough fescue prairie vegetation resulting from Pleistocene glaciations. This type now only occurs along the Rocky Mountain Front to the west and inside of the Prairie Parkland belt to the north. Herbaceous production often exceeds 2500 lbs/ac and is dominated by plains rough fescue (*Festuca hallii*) and almost always accompanied by the naturalized Kentucky bluegrass (*Poa pratensis*). Other unique species include spike oats (*Helictotrichon hookeri*) and porcupine grass (*Hesperostipa curtiseta*). The draws are dominated by woody species including snowberry (*Symphoricarpos occidentalis*), aspen (*Populus tremuloides*), chokecherry (*Prunus virginiana*), and hawthorn (*Crataegus douglasii*).
+        One of several island ranges in central Montana, the Bears Paw Mountains (often referred to as the Bear Paws by locals) support relict rough fescue prairie vegetation resulting from Pleistocene glaciations. This type now only occurs along the Rocky Mountain Front to the west and inside of the Prairie Parkland belt to the north. \n\nHerbaceous production often exceeds 2500 lbs/ac and is dominated by plains rough fescue (*Festuca hallii*) and almost always accompanied by the naturalized Kentucky bluegrass (*Poa pratensis*). Other unique species include spike oats (*Helictotrichon hookeri*) and porcupine grass (*Hesperostipa curtiseta*). The draws are dominated by woody species including snowberry (*Symphoricarpos occidentalis*), aspen (*Populus tremuloides*), chokecherry (*Prunus virginiana*), and hawthorn (*Crataegus douglasii*).
 
 - name: Mount Nebo, Utah
   lat: 39.80417816803415
