@@ -105,19 +105,19 @@ images/peru_llama.webp:
   ecoregion: Central Andean wet puna
   latitude: 10.5° S
   elevation: 14,000 ft
-  koppen: ET (polar, tundra)
+  koppen: ET (highland, tundra)
   precip: 55 in annual precipitation
 images/vicuna_chiric.webp:
   ecoregion: Central Andean wet puna
   latitude: 10.6° S
   elevation: 14,500 ft
-  koppen: ET (polar, tundra)
+  koppen: ET (highland, tundra)
   precip: 54 in annual precipitation
 images/alpaca_vini.webp:
   ecoregion: Central Andean wet puna
   latitude: 13.9° S
   elevation: 15,500 ft
-  koppen: ET (polar, tundra)
+  koppen: ET (highland, tundra)
   precip: 35 in annual precipitation
 images/espinal_cows_01.webp:
   ecoregion: Espinal

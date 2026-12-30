@@ -92,6 +92,9 @@ local({
     stop("Unknown Koppen code: ", paste(photos$koppen[bad], "for", photos$image[bad], collapse = "; "))
   }
   koppen_text <- tolower(legend[match(photos$koppen, legend[, 3]), 4])
+  # Tundra climates in high mountains are highland, not polar
+  highland <- photos$koppen == "ET" & photos$elevation >= 5000 # feet
+  koppen_text[highland] <- "highland, tundra"
 
   blank <- which(is.na(photos$precip))
   if (length(blank)) {
