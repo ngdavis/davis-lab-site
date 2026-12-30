@@ -1,0 +1,11 @@
+<div class="research-cards">
+  {{- range (site.GetPage "/research").Pages.ByWeight }}
+  <a class="research-card" href="{{ .RelPermalink }}">
+    {{- with .Params.featured_image }}
+    <img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="" loading="lazy">
+    {{- end }}
+    <span class="research-card-title">{{ .Title }}</span>
+    <span class="research-card-text">{{ .Summary }}</span>
+  </a>
+  {{- end }}
+</div>

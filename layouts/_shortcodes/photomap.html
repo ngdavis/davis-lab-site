@@ -1,0 +1,86 @@
+<div class="photomap">
+  <div class="photomap-frame">
+    <div id="photomap-map" role="group" aria-label="Map of photo locations">
+      <img src="{{ "images/basemap.svg" | relURL }}?v={{ os.ReadFile "static/images/basemap.svg" | md5 }}" alt="Map of the Americas">
+    </div>
+  </div>
+  <div class="photomap-panel" aria-live="polite">
+    <h3 id="photomap-name"></h3>
+    <img id="photomap-img" alt="">
+    <div class="photomap-nav" id="photomap-nav" hidden>
+      <button type="button" id="photomap-prev" aria-label="Previous photo">&#10094;</button>
+      <span id="photomap-count"></span>
+      <button type="button" id="photomap-next" aria-label="Next photo">&#10095;</button>
+    </div>
+    <p id="photomap-text"></p>
+    <p id="photomap-eco"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var sites = {{ hugo.Data.photopoints }};
+  var dots = {{ hugo.Data.dots }};
+  var ecoregions = {{ hugo.Data.ecoregions | default dict }};
+  var base = {{ "" | relURL }};
+  var el = function (id) { return document.getElementById('photomap-' + id); };
+  var current = null, currentDot = null, i = 0;
+
+  // Show text, turning *asterisks* into italics
+  function italicize(node, text) {
+    node.textContent = '';
+    text.split('*').forEach(function (part, k) {
+      var piece = k % 2 ? document.createElement('em') : document.createTextNode('');
+      piece.textContent = part;
+      node.appendChild(piece);
+    });
+  }
+
+  function render() {
+    var photo = current.photos[i], n = current.photos.length;
+    el('name').textContent = current.name;
+    el('img').src = base + photo.image;
+    el('img').alt = photo.text.replace(/\*/g, '');
+    italicize(el('text'), photo.text);
+    var info = ecoregions[photo.image];
+    var lines = info ? [info.ecoregion, info.latitude, info.elevation] : [];
+    el('eco').textContent = '';
+    lines.forEach(function (line, k) {
+      if (k) el('eco').appendChild(document.createElement('br'));
+      el('eco').appendChild(document.createTextNode(line));
+    });
+    el('nav').hidden = n < 2;
+    el('count').textContent = (i + 1) + ' of ' + n;
+  }
+  function show(site, dot) {
+    if (site === current) return;
+    if (currentDot) currentDot.classList.remove('is-active');
+    current = site; currentDot = dot; i = 0;
+    dot.classList.add('is-active');
+    render();
+  }
+  function step(d) {
+    i = (i + d + current.photos.length) % current.photos.length;
+    render();
+  }
+  el('prev').addEventListener('click', function () { step(-1); });
+  el('next').addEventListener('click', function () { step(1); });
+
+  sites.forEach(function (site, k) {
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'photomap-dot';
+    dot.title = site.name;
+    dot.setAttribute('aria-label', site.name);
+    var at = dots[site.name];
+    if (!at) { console.warn('No map position; run update-gallery.R: ' + site.name); return; }
+    dot.style.left = at.x + '%';
+    dot.style.top = at.y + '%';
+    ['mouseenter', 'focus', 'click'].forEach(function (type) {
+      dot.addEventListener(type, function () { show(site, dot); });
+    });
+    el('map').appendChild(dot);
+    if (k === 0) show(site, dot);
+  });
+})();
+</script>

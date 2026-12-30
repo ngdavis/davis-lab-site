@@ -1,0 +1,20 @@
+# Original photos and working notes stay on this computer
+photos-original/
+working/
+static/images/grazing_range_cows.jpg
+static/images/lab_logo_left.jpg
+static/images/peru_alpaca.JPG
+static/images/rb_bite_count_1.jpg
+static/images/spring_herd.jpg
+static/images/summer_cows_hay.JPG
+
+# Built by Hugo
+public/
+resources/
+.hugo_build.lock
+
+# R and RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Renviron

@@ -1,0 +1,303 @@
+# One entry per point on the gallery map. To add a photo, put it in static/images
+# and add it under an existing point, or copy a whole block for a new point.
+# lat/lon are decimal degrees; south latitudes and west longitudes are negative.
+# approximate: true  = placed from the caption; fix the coordinates, then delete the line.
+# Where one point holds photos from different places, each photo also has its own
+# lat/lon, and the point's lat/lon (where the dot goes) is halfway between them.
+
+# ecoregion: leave blank to use the WWF map, or type a name to override it.
+# Run scripts/update-gallery.R after any change.
+# elevation: feet. Leave blank to look it up from the coordinates.
+# Put *asterisks* around scientific names to italicize them.
+# map_lat/map_lon (optional) move only the dot, to separate crowded points.
+
+- name: Red Bluff Research Ranch, Montana
+  lat: 45.58303195537476
+  lon: -111.64702741315678
+  photos:
+    - image: images/rb_spring_cows.webp
+      ecoregion:
+      elevation:
+      text: |-
+        Foothill and valley grassland in Madison County in southwestern Montana. This site receives ~16" annual precipitation and is representative of the wetter and more productive rangelands in the biome. This site is dominated by the cool-season bunchgrasses Idaho fescue and bluebunch wheatgrass. Many warm- and cool-season species typical of the mixed grass prairie are present but make up 20% or less of the biomass on most sites.
+    - image: images/rb_spring_diets.webp
+      ecoregion:
+      elevation:
+      text: |-
+        Collecting spring diet samples on native foothill rangeland at Red Bluff Research Ranch.
+    - image: images/rb_madison_winter_cows.webp
+      ecoregion:
+      elevation:
+      text: |-
+        A group of cows grazing above the Madison River in January at Red Bluff Research Ranch.
+    - image: images/rb_winter_sheep.webp
+      ecoregion:
+      elevation:
+      text: |-
+        The Red Bluff sheep flock grazing native rangeland in December.
+
+- name: North slope of the Alaska Range
+  lat: 63.49658456808062
+  lon: -150.84908252285368
+  photos:
+    - image: images/denali_overview.webp
+      ecoregion:
+      elevation:
+      text: |-
+        The rangelands of the interior of Alaska include boreal forest, dominated by species of *Picea* or *Populus*; tundra, dominated by *Salix* and *Alnus* shrubs; and cool season grassland, dominated by the tribes *Poeae* and *Triticeae*. The distribution and occurrence of the three types is driven by soil conditions and the historical disturbance regime. All three are seen in this photo of the north slope of the Alaska Range.
+
+- name: Central Alberta
+  lat: 52.42638300650499
+  lon: -112.8394817603858
+  photos:
+    - image: images/ab_prairie_parkland.webp
+      ecoregion: Prairie Parkland
+      elevation:
+      text: |-
+        Prairie Parkland in central Alberta during the summer fires of 2025.
+
+- name: Little Missouri Badlands, North Dakota
+  lat: 47.01035160597176
+  lon: -103.48512866913568
+  photos:
+    - image: images/tr_badlands_nd.webp
+      ecoregion: Northern Mixed Prairie
+      elevation:
+      text: |-
+        Mixed grass prairie of the Little Missouri Badlands of North Dakota.
+
+- name: Powderville, Montana
+  lat: 45.666259761133325
+  lon: -105.04575269775358
+  photos:
+    - image: images/powder_prairie_ws.webp
+      ecoregion: Northern Mixed Prairie
+      elevation:
+      text: |-
+        Mixed grass prairie in the unglaciated plains of eastern Montana near Powderville. While containing the typical complement of species, this area had a particularly high concentration of warm-season species. The tall straw-colored grass in the foreground is sand bluestem, a native warm-season plant, not often encountered and restricted to sandy soils. The red vegetation covering the hillslopes in the background is little bluestem, also a native warm-season grass, but one that has increased across eastern Montana over the last half century and a source of chagrin for ranchers due to its low palatability outside of the growing season.
+
+- name: Pryor, Montana
+  lat: 45.552316
+  lon: -108.287268
+  photos:
+    - image: images/stovall_range.webp
+      ecoregion: Northern Mixed Prairie
+      elevation:
+      text: |-
+        Transitional rangeland in southcentral Montana north of the Pryor Mountains. Here the mixed grass prairie begins to give way to the foothill ranges of the Rocky Mountains.
+
+- name: Eastern Sierra Nevada, California
+  lat: 36.666446
+  lon: -118.292883
+  photos:
+    - image: images/shep_pass_ca.webp
+      ecoregion:
+      elevation: 6500
+      lat: 36.72650966685885
+      lon: -118.27890075905225
+      text: |-
+        Summer on the western rim of the Great Basin outside of Independence, CA. Looking towards Shepherd Pass of the eastern Sierra Nevada.
+    - image: images/wallace_alpine.webp
+      ecoregion:
+      elevation: 11500
+      lat: 36.60638315507149
+      lon: -118.30686481146361
+      text: |-
+        Alpine meadow at 11,500' at the inflow to Wallace Lake in the eastern Sierra Nevada of California.
+
+- name: Catalina Island, California
+  lat: 33.38
+  lon: -118.42
+  approximate: true
+  photos:
+    - image: images/catalina_chaparral.webp
+      ecoregion:
+      elevation: 500
+      text: |-
+        California Chaparral vegetation on Catalina Island. This is similar to the chaparral that occurs on the mainland with a notable exception of island sagebrush, endemic to the Channel Islands.
+
+- name: Northern Baja California
+  lat: 31.723900694127014
+  lon: -116.72299644768171
+  photos:
+    - image: images/baja_chaparral.webp
+      ecoregion:
+      elevation: 0
+      text: |-
+        Chaparral on the Pacific coast of northern Baja California. This is an ecotonal vegetation type between the California Chaparral to the north and the Baja California Desert to the south.
+
+- name: Southern Coahuila, Mexico
+  lat: 25.113015548691614
+  lon: -100.99820231200633
+  photos:
+    - image: images/mexico_chihuahua_desert.webp
+      ecoregion: Chihuahuan Desert
+      elevation: 7000
+      text: |-
+        Southeastern edge of the Chihuahuan Desert against the Sierra Madre Oriental in Southern Coahuila.
+
+- name: Central Mexico
+  lat: 19.227226
+  lon: -98.659235
+  photos:
+    - image: images/mexico_pines.webp
+      ecoregion:
+      elevation: 11000
+      lat: 19.213893488903363
+      lon: -99.28686652388184
+      text: |-
+        Heavily grazed Mexican Pine-Oak forest in the Trans-Mexican Volcanic Belt outside of Mexico City. Note the browse line on the trees on the hillside.
+    - image: images/mx_malinche_forest.webp
+      ecoregion:
+      elevation: 13000
+      lat: 19.24055897765039
+      lon: -98.03160375263931
+      text: |-
+        Ungrazed Mexican Pine-Oak forest in the Trans-Mexican Volcanic Belt outside of Puebla on the treeline of La Malinche. Note the preponderance of large tussock *Festuca* plants.
+
+- name: Cerro de Pasco, Peru
+  lat: -10.553706
+  lon: -76.029595
+  photos:
+    - image: images/peru_llama.webp
+      ecoregion:
+      elevation: 14000
+      lat: -10.534849489012732
+      lon: -75.99294201797922
+      text: |-
+        Llamas grazing Wet Puna grassland at 14,000' dominated by alpaca fescue in the central Peruvian Andes.
+    - image: images/vicuna_chiric.webp
+      ecoregion:
+      elevation: 14500
+      lat: -10.57256178123615
+      lon: -76.06624775219223
+      text: |-
+        Vicunas in the Chiric Reserve near Cerro de Pasco. The reserve has no livestock so all grazing is from the vicunas. Note that despite the absence of livestock grazing, the plant community continues to form the typical two-strata physiognomy. Continuous grazing by vicunas maintains the lower stratum, however, the small population results in relatively low overall grazing pressure so the majority of the community is comprised of upper stratum plants.
+
+- name: Cusco, Peru
+  lat: -13.869256973823669
+  lon: -71.28966559541796
+  photos:
+    - image: images/alpaca_vini.webp
+      ecoregion:
+      elevation: 15500
+      text: |-
+        Alpacas and horses graze high elevation puna grassland in southern Peru. In regions with long histories of grazing and continuous grazing pressure, plant communities develop a distinct two-strata physiognomy. The upper stratum is comprised of plants that receive little to no use whereas the lower stratum is maintained by relatively frequent defoliation. In most cases, different species form each of the strata and the growth form and functional traits of each species reinforces the distinction. This phenomenon is observed everywhere from high-elevation, cold climates to subtropical coastal climates. Here the grazing pressure is high and there is almost no upper stratum. The plant community has taken on the appearance of a grazing lawn.
+
+- name: Argentine Mesopotamia
+  lat: -31.525224254928727
+  lon: -59.37678881172994
+  map_lat: -30.6
+  map_lon: -60.3
+  photos:
+    - image: images/espinal_cows_01.webp
+      ecoregion:
+      elevation:
+      text: |-
+        *Bos indicus*-influenced Hereford cows graze Espinal woodland in the Argentine Mesopotamia. The soils here are primarily vertisols though caranday palm (*Trithrinax campestris*) is used as an indicator species for the presence of alfisols with high concentrations of salts.
+
+- name: Salto, Uruguay
+  lat: -31.394029193209217
+  lon: -57.76049833632408
+  map_lat: -31.3
+  map_lon: -56.2
+  photos:
+    - image: images/salto_campo_01.webp
+      ecoregion: Campos
+      elevation:
+      text: |-
+        Hereford cows graze native grassland (campo natural) in the basaltic region of the northwestern Uruguayan Campos. Here, rainfall occurs year-round with cool-season species growing in the winter and warm-season species in the summer. Of the approximately four tons of annual dry matter production per acre, 70% occurs during the summer months.
+
+- name: Florida, Uruguay
+  lat: -34.34918947657597
+  lon: -56.30292821983119
+  photos:
+    - image: images/ur_monte_campos.webp
+      ecoregion: Campos
+      elevation:
+      text: |-
+        Angus cows grazing in a monte ribereño community along the Santa Lucia river in southern Uruguay. Woodlands such as this occur along rivers and streams in the otherwise more open Campos.
+
+- name: Machu Picchu, Peru
+  lat: -13.16256303273253
+  lon: -72.54563251622663
+  map_lat: -12.4
+  map_lon: -73.4
+  photos:
+    - image: images/machu_picchu_llama.webp
+      ecoregion:
+      elevation: 8000
+      text: |-
+        Despite being commonly portrayed as a high elevation site, Machu Picchu is rather low elevation for Peru. Sitting at 8,000', it is in the yungas, a subtropical moist forest, far below the 10-17,000' puna to the south and west. Herbaceous species only persist where woody plants are actively cleared, such as on the terraces pictured here. Species include *Andropogon*, *Sporobolus*, and *Muhlenbergia*.
+
+- name: Black Hills, South Dakota
+  lat: 43.734825542605634
+  lon: -103.71256326757349
+  photos:
+    - image: images/black_hills_savanna_1.webp
+      ecoregion: Middle Rockies
+      elevation: 5500
+      text: |-
+        The Black Hills uplift functions as the easternmost extension of the Rocky Mountains. Most of the area occurs as Ponderosa pine woodland and savanna with scattered parkland. Depending on the elevation, the understory is a productive mix of warm and cool season species, dominated by grasses with a large forb component. This is similar to more mesic areas of the surrounding mixed grass prairie. Similar types occur in the broken hills of southcentral and southeastern Montana. Where the density of trees is managed and the issues with pine needle abortion are controlled, this is excellent cattle country.
+
+- name: Laramie, Wyoming
+  lat: 41.29374454063597
+  lon: -106.11287054463457
+  photos:
+    - image: images/shortgrass_laramie.webp
+      ecoregion: Shortgrass Prairie
+      elevation: 8000
+      text: |-
+        The high plains of eastern Wyoming, Colorado, and New Mexico support true shortgrass prairie vegetation. Low rainfall, high evapotranspiration, and high historic grazing pressure result in a plant community dominated by short rhizomatous or stoloniferous species such as blue grama, western wheatgrass, and buffalo grass. The plains of eastern Montana, the western Dakotas, and the southern prairie provinces of Canada are best classified as a type of mixed grass prairie. They support many of the same species as the shortgrass prairie but include a more diverse mix of mid-height grasses, bunchgrasses, and cool-season species.
+
+- name: Grand Teton, Wyoming
+  lat: 43.8066459136407
+  lon: -110.53072343228673
+  map_lat: 43.0
+  map_lon: -110.6
+  photos:
+    - image: images/teton_bison_2.webp
+      ecoregion: Middle Rockies
+      elevation: 7000
+      text: |-
+        As in most cases, the function of a thing can be ascertained by its form. For large herbivores, their diet, behavior, and role in an ecosystem can largely be predicted by close study of their morphology. Bison and cattle have similar morphology and thus function in a similar way. The primary differences between them are neurological, in part due to their environment of origin, but primarily due to the fact that the latter are domesticated whereas the former are not.
+
+- name: Bears Paw Mountains, Montana
+  lat: 48.37575500023851
+  lon: -109.62955053634867
+  photos:
+    - image: images/bears_paw_1.webp
+      ecoregion: Rough Fescue Prairie
+      elevation: 4000
+      text: |-
+        One of several island ranges in central Montana, the Bears Paw Mountains (often referred to as the Bear Paws by locals) support relict rough fescue prairie vegetation resulting from Pleistocene glaciations. This type now only occurs along the Rocky Mountain Front to the west and inside of the Prairie Parkland belt to the north. Herbaceous production often exceeds 2500 lbs/ac and is dominated by plains rough fescue (*Festuca hallii*) and almost always accompanied by the naturalized Kentucky bluegrass (*Poa pratensis*). Other unique species include spike oats (*Helictotrichon hookeri*) and porcupine grass (*Hesperostipa curtiseta*). The draws are dominated by woody species including snowberry (*Symphoricarpos occidentalis*), aspen (*Populus tremuloides*), chokecherry (*Prunus virginiana*), and hawthorn (*Crataegus douglasii*).
+
+- name: Mount Nebo, Utah
+  lat: 39.80417816803415
+  lon: -111.69043966841888
+  photos:
+    - image: images/nebo_brush.webp
+      ecoregion: Wasatch and Uinta Mountains
+      elevation: 8500
+      text: |-
+        The mountain brush biome occurs in the southern Rocky Mountains and eastern Sierra Nevada above pinon-juniper woodlands and below coniferous forest. North of here, in the middle and northern Rockies of Idaho, Wyoming and Montana, the climate is cooler and there is less evapotranspiration. Coniferous forest begins at lower elevations and the sagebrush steppe or prairie transitions directly into it. Here, on the east slope of Mount Nebo in central Utah, the mountain brush type doesn't give way to coniferous forest until above 8,000'.
+
+- name: Northern Minnesota
+  lat: 46.94288743846409
+  lon: -93.78591845868166
+  photos:
+    - image: images/mn_woods.webp
+      ecoregion: Western Great Lakes Forest
+      elevation: 1200
+      text: |-
+        Just as herbivore morphology determines diet, so vegetation physiognomy determines herbivore community assemblage. The north woods of Minnesota have a humid temperate climate that produces an abundance of shrubs and trees, some forbs, and little to no graminoids. The only herbivores capable of exploiting the resources here are concentrate selectors and other browsers. In North America, this means white-tailed deer and, to some extent, moose. Historically bison, and presently cattle, co-occur with the tallgrass prairie but cease at the forest transition approximately 100 miles west of here.
+
+- name: Southwestern Oklahoma
+  lat: 34.71894842596333
+  lon: -98.56026332332972
+  photos:
+    - image: images/longhorn_ok.webp
+      ecoregion: Southern Mixed Prairie
+      elevation: 1500
+      text: |-
+        In the mid-19th century, after the extirpation of bison from the southern plains and before the land rush that would befall the region later in the century, locally-adapted criollo cattle thrived and populations boomed. These were the source population from which ranches throughout the plains and desert southwest were initially stocked.

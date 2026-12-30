@@ -1,0 +1,14 @@
+baseURL = "https://example.org/"
+locale = "en-us"
+title = "Rangeland Herbivore Ecology Lab"
+theme = "ananke"
+
+[params]
+  description = "Rangeland Herbivore Ecology & Management"
+  site_logo = "/images/lab_logo_left_large.svg"
+  cover_dimming_class = "bg-black-05"
+
+  custom_css = ["css/custom.css"]
+
+  [params.ananke.pages]
+    show_date = false
