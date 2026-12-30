@@ -74,10 +74,11 @@ header aside {
 .photomap-dot.is-active { background: #1f4e5f; width: 16px; height: 16px; z-index: 1; }
 @media (min-width: 60em) {
   .photomap { grid-template-columns: 3fr 2fr; }
-  .photomap-panel { height: 50rem; overflow-y: auto; }
+  .photomap-panel { height: 56rem; overflow-y: auto; }
 }
 
 /* The banner already shows the page title, so hide the repeat below it.
    It stays readable by screen readers and search engines. */
 header.cover ~ main article > header h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #photomap-eco { color: #666; }
+.photomap-credit { font-size: 0.8rem; line-height: 1.4; color: #666; }

@@ -49,7 +49,7 @@
     el('img').alt = photo.text.replace(/\*|\\n/g, ' ');
     showCaption(el('text'), photo.text);
     var info = ecoregions[photo.image];
-    var lines = info ? [info.ecoregion, info.latitude, info.elevation] : [];
+    var lines = info ? [info.ecoregion, info.latitude, info.elevation, info.koppen, info.precip] : [];
     el('eco').textContent = '';
     lines.forEach(function (line, k) {
       if (k) el('eco').appendChild(document.createElement('br'));

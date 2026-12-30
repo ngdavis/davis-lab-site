@@ -16,6 +16,8 @@ local({
         image = p$image,
         override = if (is.null(p$ecoregion)) NA_character_ else p$ecoregion,
         elevation = if (is.null(p$elevation)) NA_real_ else as.numeric(p$elevation),
+        koppen = if (is.null(p$koppen)) NA_character_ else trimws(p$koppen),
+        precip = if (is.null(p$precip)) NA_real_ else as.numeric(p$precip),
         lat = if (is.null(p$lat)) site$lat else p$lat,
         lon = if (is.null(p$lon)) site$lon else p$lon
       )
@@ -55,11 +57,63 @@ local({
     photos$elevation[blank] <- round(meters * 3.28084, -2)
   }
 
+  # Climate: the yaml value, otherwise read from maps on this computer.
+  # Koppen: Beck et al. (2023), 1 km, 1991-2020. Precipitation: WorldClim 2.1,
+  # 2.5 minutes, 1970-2000.
+  research <- "C:/Users/noahg/OneDrive - Montana State University/Noah_Davis/Research"
+  koppen_dir <- file.path(research, "GIS Layers/Climate/Raster")
+  legend <- readLines(file.path(koppen_dir, "legend.txt"), encoding = "UTF-8", warn = FALSE)
+  legend <- regmatches(legend, regexec("^\\s*([0-9]+):\\s+(\\S+)\\s+(.*?)\\s*\\[", legend, perl = TRUE))
+  legend <- do.call(rbind, Filter(length, legend)) # number, code, description
+
+  # Value at each point, or at the nearest land cell within about 20 km
+  climate_at <- function(r, k) {
+    xy <- as.matrix(photos[k, c("lon", "lat")])
+    v <- terra::extract(r, xy)[1, 1]
+    if (!is.na(v) && v > 0) return(v)
+    near <- terra::crop(r, terra::ext(xy[1] - 0.2, xy[1] + 0.2, xy[2] - 0.2, xy[2] + 0.2))
+    cells <- terra::as.data.frame(near, xy = TRUE, na.rm = TRUE)
+    cells <- cells[cells[[3]] > 0, ]
+    if (!nrow(cells)) stop("No climate data near ", photos$image[k])
+    message("Nearest land cell used for climate: ", photos$image[k])
+    east <- (cells$x - xy[1]) * cos(xy[2] * pi / 180)
+    cells[[3]][which.min(east^2 + (cells$y - xy[2])^2)]
+  }
+
+  blank <- which(is.na(photos$koppen) | !nzchar(photos$koppen))
+  if (length(blank)) {
+    r <- terra::rast(file.path(koppen_dir, "1991_2020/koppen_geiger_0p00833333.tif"))
+    levels(r) <- NULL
+    value <- vapply(blank, function(k) as.numeric(climate_at(r, k)), numeric(1))
+    photos$koppen[blank] <- legend[match(value, as.numeric(legend[, 2])), 3]
+  }
+  bad <- !photos$koppen %in% legend[, 3]
+  if (any(bad)) {
+    stop("Unknown Koppen code: ", paste(photos$koppen[bad], "for", photos$image[bad], collapse = "; "))
+  }
+  koppen_text <- tolower(legend[match(photos$koppen, legend[, 3]), 4])
+
+  blank <- which(is.na(photos$precip))
+  if (length(blank)) {
+    months <- list.files(
+      file.path(research, "South America/Data/climate/climate/wc2.1_2.5m"),
+      "prec_[0-9]+\\.tif$", full.names = TRUE
+    )
+    stopifnot(length(months) == 12)
+    mm <- vapply(blank, function(k) {
+      spot <- terra::ext(photos$lon[k] - 0.3, photos$lon[k] + 0.3, photos$lat[k] - 0.3, photos$lat[k] + 0.3)
+      as.numeric(climate_at(sum(terra::crop(terra::rast(months), spot)), k))
+    }, numeric(1))
+    photos$precip[blank] <- round(mm / 25.4)
+  }
+
   out <- lapply(seq_len(nrow(photos)), function(k) {
     list(
       ecoregion = photos$ecoregion[k],
       latitude = sprintf("%.2f° %s", abs(photos$lat[k]), if (photos$lat[k] < 0) "S" else "N"),
-      elevation = paste(format(photos$elevation[k], big.mark = ",", trim = TRUE), "ft")
+      elevation = paste(format(photos$elevation[k], big.mark = ",", trim = TRUE), "ft"),
+      koppen = sprintf("%s (%s)", photos$koppen[k], koppen_text[k]),
+      precip = paste(photos$precip[k], "in annual precipitation")
     )
   })
   names(out) <- photos$image
@@ -94,5 +148,5 @@ local({
     useBytes = TRUE
   )
 
-  print(photos[, c("image", "ecoregion", "source", "elevation")], row.names = FALSE)
+  print(photos[, c("image", "ecoregion", "source", "elevation", "koppen", "precip")], row.names = FALSE)
 })

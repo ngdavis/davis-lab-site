@@ -3,120 +3,180 @@ images/rb_spring_cows.webp:
   ecoregion: Montana Valley and Foothill grasslands
   latitude: 45.58° N
   elevation: 4,800 ft
+  koppen: BSk (arid, steppe, cold)
+  precip: 16 in annual precipitation
 images/rb_spring_diets.webp:
   ecoregion: Montana Valley and Foothill grasslands
   latitude: 45.58° N
   elevation: 4,800 ft
+  koppen: BSk (arid, steppe, cold)
+  precip: 16 in annual precipitation
 images/rb_madison_winter_cows.webp:
   ecoregion: Montana Valley and Foothill grasslands
   latitude: 45.58° N
   elevation: 4,800 ft
+  koppen: BSk (arid, steppe, cold)
+  precip: 16 in annual precipitation
 images/rb_winter_sheep.webp:
   ecoregion: Montana Valley and Foothill grasslands
   latitude: 45.58° N
   elevation: 4,800 ft
+  koppen: BSk (arid, steppe, cold)
+  precip: 16 in annual precipitation
 images/denali_overview.webp:
   ecoregion: Alaska-St. Elias Range tundra
   latitude: 63.50° N
   elevation: 2,500 ft
+  koppen: Dfc (cold, no dry season, cold summer)
+  precip: 22 in annual precipitation
 images/ab_prairie_parkland.webp:
   ecoregion: Prairie Parkland
   latitude: 52.43° N
   elevation: 2,700 ft
+  koppen: Dfb (cold, no dry season, warm summer)
+  precip: 18 in annual precipitation
 images/tr_badlands_nd.webp:
   ecoregion: Northern Mixed Prairie
   latitude: 47.01° N
   elevation: 2,300 ft
+  koppen: BSk (arid, steppe, cold)
+  precip: 15 in annual precipitation
 images/powder_prairie_ws.webp:
   ecoregion: Northern Mixed Prairie
   latitude: 45.67° N
   elevation: 3,000 ft
+  koppen: BSk (arid, steppe, cold)
+  precip: 14 in annual precipitation
 images/stovall_range.webp:
   ecoregion: Northern Mixed Prairie
   latitude: 45.55° N
   elevation: 4,000 ft
+  koppen: BSk (arid, steppe, cold)
+  precip: 17 in annual precipitation
 images/shep_pass_ca.webp:
   ecoregion: Great Basin shrub steppe
   latitude: 36.73° N
   elevation: 6,500 ft
+  koppen: BSk (arid, steppe, cold)
+  precip: 11 in annual precipitation
 images/wallace_alpine.webp:
   ecoregion: Sierra Nevada forests
   latitude: 36.61° N
   elevation: 11,500 ft
+  koppen: Dsc (cold, dry summer, cold summer)
+  precip: 36 in annual precipitation
 images/catalina_chaparral.webp:
   ecoregion: California coastal sage and chaparral
   latitude: 33.38° N
   elevation: 500 ft
+  koppen: Csb (temperate, dry summer, warm summer)
+  precip: 13 in annual precipitation
 images/baja_chaparral.webp:
   ecoregion: California coastal sage and chaparral
   latitude: 31.72° N
   elevation: 0 ft
+  koppen: BSh (arid, steppe, hot)
+  precip: 10 in annual precipitation
 images/mexico_chihuahua_desert.webp:
   ecoregion: Chihuahuan Desert
   latitude: 25.11° N
   elevation: 7,000 ft
+  koppen: BSk (arid, steppe, cold)
+  precip: 19 in annual precipitation
 images/mexico_pines.webp:
   ecoregion: Trans-Mexican Volcanic Belt pine-oak forests
   latitude: 19.21° N
   elevation: 11,000 ft
+  koppen: Cwb (temperate, dry winter, warm summer)
+  precip: 47 in annual precipitation
 images/mx_malinche_forest.webp:
   ecoregion: Trans-Mexican Volcanic Belt pine-oak forests
   latitude: 19.24° N
   elevation: 13,000 ft
+  koppen: Cwc (temperate, dry winter, cold summer)
+  precip: 50 in annual precipitation
 images/peru_llama.webp:
   ecoregion: Central Andean wet puna
   latitude: 10.53° S
   elevation: 14,000 ft
+  koppen: ET (polar, tundra)
+  precip: 55 in annual precipitation
 images/vicuna_chiric.webp:
   ecoregion: Central Andean wet puna
   latitude: 10.57° S
   elevation: 14,500 ft
+  koppen: ET (polar, tundra)
+  precip: 54 in annual precipitation
 images/alpaca_vini.webp:
   ecoregion: Central Andean wet puna
   latitude: 13.87° S
   elevation: 15,500 ft
+  koppen: ET (polar, tundra)
+  precip: 35 in annual precipitation
 images/espinal_cows_01.webp:
   ecoregion: Espinal
   latitude: 31.53° S
   elevation: 200 ft
+  koppen: Cfa (temperate, no dry season, hot summer)
+  precip: 42 in annual precipitation
 images/salto_campo_01.webp:
   ecoregion: Campos
   latitude: 31.39° S
   elevation: 200 ft
+  koppen: Cfa (temperate, no dry season, hot summer)
+  precip: 53 in annual precipitation
 images/ur_monte_campos.webp:
   ecoregion: Campos
   latitude: 34.35° S
   elevation: 100 ft
+  koppen: Cfa (temperate, no dry season, hot summer)
+  precip: 46 in annual precipitation
 images/machu_picchu_llama.webp:
   ecoregion: Peruvian Yungas
   latitude: 13.16° S
   elevation: 8,000 ft
+  koppen: Cwb (temperate, dry winter, warm summer)
+  precip: 57 in annual precipitation
 images/black_hills_savanna_1.webp:
   ecoregion: Middle Rockies
   latitude: 43.73° N
   elevation: 5,500 ft
+  koppen: Dfb (cold, no dry season, warm summer)
+  precip: 19 in annual precipitation
 images/shortgrass_laramie.webp:
   ecoregion: Shortgrass Prairie
   latitude: 41.29° N
   elevation: 8,000 ft
+  koppen: BSk (arid, steppe, cold)
+  precip: 15 in annual precipitation
 images/teton_bison_2.webp:
   ecoregion: Middle Rockies
   latitude: 43.81° N
   elevation: 7,000 ft
+  koppen: Dfb (cold, no dry season, warm summer)
+  precip: 24 in annual precipitation
 images/bears_paw_1.webp:
   ecoregion: Rough Fescue Prairie
   latitude: 48.38° N
   elevation: 4,000 ft
+  koppen: Dfb (cold, no dry season, warm summer)
+  precip: 15 in annual precipitation
 images/nebo_brush.webp:
   ecoregion: Wasatch and Uinta Mountains
   latitude: 39.80° N
   elevation: 8,500 ft
+  koppen: Dfb (cold, no dry season, warm summer)
+  precip: 26 in annual precipitation
 images/mn_woods.webp:
   ecoregion: Western Great Lakes Forest
   latitude: 46.94° N
   elevation: 1,200 ft
+  koppen: Dfb (cold, no dry season, warm summer)
+  precip: 28 in annual precipitation
 images/longhorn_ok.webp:
   ecoregion: Southern Mixed Prairie
   latitude: 34.72° N
   elevation: 1,500 ft
+  koppen: Cfa (temperate, no dry season, hot summer)
+  precip: 31 in annual precipitation
 

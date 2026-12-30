@@ -4,7 +4,8 @@
 # To add a photo:
 #   1. Put the original in photos-original/ and run this script.
 #   2. Add the new .webp with its caption and coordinates to data/photopoints.yaml.
-#      Add blank "ecoregion:" and "elevation:" lines too; fill them in to override.
+#      Add blank "ecoregion:", "elevation:", "koppen:" and "precip:" lines too;
+#      fill them in to override.
 #      Put *asterisks* around scientific names in captions.
 #   3. Run this script again to look up its ecoregion.
 
