@@ -1,0 +1,89 @@
+code,class,name
+15a,mountain,Grave Creek Range-Nine Mile Divide
+15b,valley_foothill,Camas Valley
+15c,valley_foothill,Flathead Valley
+15d,valley_foothill,Tobacco Plains
+15e,mlra,Flathead Hills and Mountains
+15h,mountain,High Northern Rockies
+15i,mountain,Clearwater Mountains and Breaks
+15k,mlra,Clark Fork Valley and Mountains
+15l,mountain,Salish Mountains
+15m,mlra,Kootenai Valley
+15o,mountain,Coeur d'Alene Metasedimentary Zone
+15p,mountain,St. Joe Schist-Gneiss Zone
+15q,mountain,Purcell-Cabinet-North Bitterroot Mountains
+15t,mlra,Stillwater-Swan Wooded Valley
+16a,mountain,Eastern Batholith
+16b,mountain,Lochsa Uplands
+16e,mountain,Glaciated Bitterroot Mountains and Canyons
+16h,mountain,High Idaho Batholith
+16i,mountain,South Clearwater Forested Mountains
+17aa,valley_foothill,Dry Intermontane Sagebrush Valleys
+17ab,valley_foothill,Dry Gneissic-Schistose-Volcanic Hills
+17ac,valley_foothill,Big Hole
+17ad,mountain,Western Beaverhead Mountains
+17ae,mountain,Forested Beaverhead Mountains
+17af,valley_foothill,Centennial Basin
+17ag,mountain,Pioneer-Anaconda Ranges
+17ah,mountain,Eastern Pioneer Sedimentary Mountains
+17ai,mountain,Elkhorn Mountains-Boulder Batholith
+17aj,mountain,Eastern Divide Mountains
+17ak,valley_foothill,Deer Lodge-Philipsburg-Avon Grassy Intermontane Hills and Valleys
+17al,mountain,Southern Garnet Sedimentary-Volcanic Mountains
+17am,mountain,Flint Creek-Anaconda Mountains
+17ao,mountain,Absaroka Volcanic Subalpine Zone
+17ap,mountain,Sedimentary Subalpine Zone
+17d,mountain,Eastern Gravelly Mountains
+17e,mountain,Barren Mountains
+17f,mountain,Crazy Mountains
+17g,mountain,Mid-elevation Sedimentary Mountains
+17h,mountain,Alpine Zone
+17i,mountain,Absaroka-Gallatin Volcanic Mountains
+17j,mountain,Yellowstone Plateau
+17k,mountain,Granitic Subalpine Zone
+17l,mountain,Gneissic-Schistose Forested Mountains
+17m,mountain,Dry Mid-elevation Sedimentary Mountains
+17p,valley_foothill,Foothill Potholes
+17q,mountain,Big Snowy-Little Belt Carbonate Mountains
+17r,mountain,Scattered Eastern Igneous-Core Mountains
+17s,valley_foothill,Bitterroot-Frenchtown Valley
+17t,valley_foothill,Limy Foothill Savanna
+17u,valley_foothill,Paradise Valley
+17v,mountain,Big Belt Forested Highlands
+17w,valley_foothill,Townsend Basin
+17x,mountain,Rattlesnake-Blackfoot-South Swan-Northern Garnet-Sapphire Mountains
+17y,valley_foothill,Townsend-Horseshoe-London Sedimentary Hills
+17z,mountain,Tobacco Root Mountains
+41a,mountain,Northern Front
+41b,mountain,Crestal Alpine-Subalpine Zone
+41c,mountain,Western Canadian Rockies
+41d,mountain,Southern Carbonate Front
+41e,mountain,Flathead Thrust Faulted Carbonate-Rich Mountains
+42b,plains,Collapsed Glacial Outwash
+42d,plains,Northern Missouri Coteau
+42i,plains,Glaciated Dark Brown Prairie
+42j,plains,Glaciated Northern Grasslands
+42k,plains,Coteau Lakes Upland
+42l,valley_foothill,Sweetgrass Uplands
+42m,plains,Cherry Patch Moraines
+42n,plains,Milk River Pothole Upland
+42o,plains,North Central Brown Glaciated Plains
+42q,valley_foothill,Rocky Mountain Front Foothill Potholes
+42r,valley_foothill,Foothill Grassland
+43a,plains,Missouri Plateau
+43b,plains,Little Missouri Badlands
+43c,plains,River Breaks
+43d,plains,Forested Buttes
+43e,plains,Sagebrush Steppe
+43g,plains,Semiarid Pierre Shale Plains
+43k,plains,Dense Clay Prairie
+43l,plains,Missouri Breaks Woodland-Scrubland
+43m,valley_foothill,Judith Basin Grassland
+43n,mlra,Montana Central Grasslands
+43o,mlra,Unglaciated Montana High Plains
+43p,plains,Pine Scoria Hills
+43q,valley_foothill,Mesic Dissected Plains
+43s,valley_foothill,Non-calcareous Foothill Grassland
+43t,valley_foothill,Shield-Smith Valleys
+43u,valley_foothill,Limy Foothill Grassland
+43v,valley_foothill,Pryor-Bighorn Foothills

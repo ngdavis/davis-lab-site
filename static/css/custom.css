@@ -15,7 +15,7 @@ header h1 {
 
 header li {
   font-family: 'Merriweather', 'Lora', Georgia, serif !important;
-  font-size: clamp(0.5rem, 1.5vw, 2.5rem) !important;
+  font-size: clamp(1.05rem, 1.5vw, 2.5rem) !important;
   font-weight: 300 !important;
   text-shadow: 0 0.5px 3px rgba(0, 0, 0, 0.8);
 }
@@ -62,23 +62,30 @@ header aside {
 
 /* Photo map */
 .photomap { display: grid; gap: 1rem; position: relative; left: 50%; transform: translateX(-50%); width: min(94vw, 72rem); margin: 1.5rem 0 2rem; }
-#photomap-map { position: relative; max-width: 30rem; margin: 0 auto; }
-#photomap-map > img { display: block; width: 100%; height: auto; }
+.photomap-map { position: relative; max-width: 30rem; margin: 0 auto; }
+.photomap-map > img { display: block; width: 100%; height: auto; }
 .photomap-panel { font-size: 0.95rem; line-height: 1.5; }
 .photomap-panel h3 { margin: 0 0 0.5rem; }
 .photomap-panel img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
 .photomap-nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 0.5rem; }
-.photomap-nav[hidden] { display: none; }
+.photomap-photo { cursor: pointer; touch-action: pan-y pinch-zoom; user-select: none; }
 .photomap-nav button { cursor: pointer; background: #fff; border: 1px solid #bbb; border-radius: 4px; padding: 0.2rem 0.7rem; }
 .photomap-dot { position: absolute; width: 11px; height: 11px; padding: 0; transform: translate(-50%, -50%); cursor: pointer; background: #b5532a; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 3px rgba(0, 0, 0, 0.6); }
 .photomap-dot.is-active { background: #1f4e5f; width: 16px; height: 16px; z-index: 1; }
+.photomap-montana .photomap-map { max-width: none; }
 @media (min-width: 60em) {
   .photomap { grid-template-columns: 3fr 2fr; }
   .photomap-panel { min-height: 60rem; }
+  .photomap-montana .photomap-panel { min-height: 37rem; }
 }
 
 /* The banner already shows the page title, so hide the repeat below it.
    It stays readable by screen readers and search engines. */
 header.cover ~ main article > header h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-#photomap-eco { color: #666; }
-.photomap-credit { font-size: 0.8rem; line-height: 1.4; color: #666; }
+.photomap-eco { color: #666; }
+.photomap-credit { margin: 2rem 0 0; font-size: 0.8rem; line-height: 1.4; color: #666; }
+/* Easier to tap on phones and tablets */
+@media (max-width: 60em) {
+  header li a { display: inline-block; padding: 0.35rem 0; }
+  .photomap-nav button { padding: 0.5rem 1.2rem; }
+}

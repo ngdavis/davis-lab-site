@@ -24,3 +24,9 @@ project_map <- function(lonlat) {
   w * conic(lonlat, north_conic) +
     (1 - w) * sweep(conic(lonlat, south_conic), 2, shift, "+")
 }
+
+# The Montana map: a Lambert conic centered on the state, in meters.
+montana_crs <- "+proj=lcc +lat_1=45.5 +lat_2=49.5 +lat_0=47 +lon_0=-109.75 +datum=WGS84 +units=m"
+project_montana <- function(lonlat) {
+  sf::sf_project("EPSG:4326", montana_crs, lonlat)
+}

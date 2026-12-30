@@ -8,17 +8,16 @@ featured_image = "/images/salto_campo_banner_02.webp"
 cover_dimming_class = "bg-black-05"
 +++
 
-## Rangelands of the world
+## Rangelands of the Americas
 
-Hover over, or tap, a point to see the photo and its story. Where a point holds several photos, use the arrows to move through them.
+Click or swipe the photo to move through the gallery, or choose a point on the map.
 
 {{< photomap >}}
 
-## Ranch management in Montana
+## Ranch Management and Research in Montana
 
-{{< carousel >}}
-/images/rb_spring_diets.webp | Collecting spring diet samples on native foothill rangeland at Red Bluff Research Ranch.
-/images/rb_winter_blocks_seis.webp | Supplementation can be used to achieve several goals beyond just managing nutrition. Here pressed blocks are used to improve the use of rugged terrain by dry cows in the winter.
-/images/rb_madison_winter_cows.webp | A group of cows grazing above the Madison River in January at Red Bluff Research Ranch.
-/images/rb_winter_sheep.webp | The Red Bluff sheep flock grazing native rangeland in December.
-{{< /carousel >}}
+{{< photomap "montana" >}}
+
+{{< credit >}}
+Maps created using data from [RESOLVE Ecoregions 2017](https://ecoregions.appspot.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), EPA/CEC ecoregions, USDA Major Land Resource Areas (2006), Canadian ecodistricts ([Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada)), Köppen-Geiger climate types (Beck et al. 2023), and WorldClim 2.1. Boundaries and some values were modified.
+{{< /credit >}}

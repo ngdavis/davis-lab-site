@@ -23,6 +23,12 @@ images/rb_winter_sheep.webp:
   elevation: 4,800 ft
   koppen: BSk (arid, steppe, cold)
   precip: 16 in annual precipitation
+images/rb_winter_blocks_seis.webp:
+  ecoregion: Montana Valley and Foothill grasslands
+  latitude: 45.6° N
+  elevation: 4,800 ft
+  koppen: BSk (arid, steppe, cold)
+  precip: 16 in annual precipitation
 images/denali_overview.webp:
   ecoregion: Alaska-St. Elias Range tundra
   latitude: 63.5° N
@@ -54,7 +60,7 @@ images/stovall_range.webp:
   koppen: BSk (arid, steppe, cold)
   precip: 17 in annual precipitation
 images/shep_pass_ca.webp:
-  ecoregion: Great Basin shrub steppe
+  ecoregion: Great Basin Shrub Steppe
   latitude: 36.7° N
   elevation: 6,500 ft
   koppen: BSk (arid, steppe, cold)

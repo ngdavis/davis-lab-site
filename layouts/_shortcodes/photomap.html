@@ -1,30 +1,46 @@
-<div class="photomap">
+{{- /* A photo map. Use {{< photomap >}} for the Americas or {{< photomap "montana" >}}.
+       Points come from data/photopoints.yaml; "maps:" on a photo says where it appears. */ -}}
+{{- $map := .Get 0 | default "americas" -}}
+{{- $image := index (dict "americas" "images/basemap.svg" "montana" "images/basemap_montana.svg") $map -}}
+{{- $sites := slice -}}
+{{- range $site := hugo.Data.photopoints -}}
+  {{- $photos := slice -}}
+  {{- range .photos -}}
+    {{- if in (.maps | default (slice "americas")) $map -}}{{- $photos = $photos | append . -}}{{- end -}}
+  {{- end -}}
+  {{- with $photos -}}{{- $sites = $sites | append (merge $site (dict "photos" .)) -}}{{- end -}}
+{{- end -}}
+<div class="photomap photomap-{{ $map }}" id="photomap-{{ $map }}">
   <div class="photomap-frame">
-    <div id="photomap-map" role="group" aria-label="Map of photo locations">
-      <img src="{{ "images/basemap.svg" | relURL }}?v={{ os.ReadFile "static/images/basemap.svg" | md5 }}" alt="Map of the Americas">
+    <div class="photomap-map" role="group" aria-label="Map of photo locations">
+      <img src="{{ $image | relURL }}?v={{ os.ReadFile (printf "static/%s" $image) | md5 }}" alt="Map with a dot at each photo location">
     </div>
   </div>
   <div class="photomap-panel" aria-live="polite">
-    <h3 id="photomap-name"></h3>
-    <img id="photomap-img" alt="">
-    <div class="photomap-nav" id="photomap-nav" hidden>
-      <button type="button" id="photomap-prev" aria-label="Previous photo">&#10094;</button>
-      <span id="photomap-count"></span>
-      <button type="button" id="photomap-next" aria-label="Next photo">&#10095;</button>
+    <h3 class="photomap-name"></h3>
+    <img class="photomap-photo" alt="" title="Next photo">
+    <div class="photomap-nav">
+      <button type="button" class="photomap-prev" aria-label="Previous photo">&#10094;</button>
+      <span class="photomap-count"></span>
+      <button type="button" class="photomap-next" aria-label="Next photo">&#10095;</button>
     </div>
-    <div id="photomap-text"></div>
-    <p id="photomap-eco"></p>
+    <div class="photomap-text"></div>
+    <p class="photomap-eco"></p>
   </div>
 </div>
 
 <script>
-(function () {
-  var sites = {{ hugo.Data.photopoints }};
-  var dots = {{ hugo.Data.dots }};
-  var ecoregions = {{ hugo.Data.ecoregions | default dict }};
-  var base = {{ "" | relURL }};
-  var el = function (id) { return document.getElementById('photomap-' + id); };
-  var current = null, currentDot = null, i = 0;
+(window.photomaps = window.photomaps || []).push({
+  id: {{ printf "photomap-%s" $map }},
+  sites: {{ $sites }},
+  dots: {{ index hugo.Data.dots $map }},
+  info: {{ hugo.Data.ecoregions | default dict }},
+  base: {{ "" | relURL }}
+});
+</script>
+{{- if not (.Page.Store.Get "photomapScript") }}{{ .Page.Store.Set "photomapScript" true }}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
 
   // Show a caption: a blank line (or a typed \n\n) starts a new paragraph,
   // and *asterisks* make italics
@@ -42,53 +58,87 @@
     });
   }
 
-  function render() {
-    var photo = current.photos[i], n = current.photos.length;
-    el('name').textContent = current.name;
-    el('img').src = base + photo.image;
-    el('img').alt = photo.text.replace(/\*|\\n/g, ' ');
-    showCaption(el('text'), photo.text);
-    var info = ecoregions[photo.image];
-    var lines = info ? [info.ecoregion, info.latitude, info.elevation, info.koppen, info.precip] : [];
-    el('eco').textContent = '';
-    lines.forEach(function (line, k) {
-      if (k) el('eco').appendChild(document.createElement('br'));
-      var part = document.createElement(k ? 'span' : 'strong');
-      part.textContent = line;
-      el('eco').appendChild(part);
-    });
-    el('nav').hidden = n < 2;
-    el('count').textContent = (i + 1) + ' of ' + n;
-  }
-  function show(site, dot) {
-    if (site === current) return;
-    if (currentDot) currentDot.classList.remove('is-active');
-    current = site; currentDot = dot; i = 0;
-    dot.classList.add('is-active');
-    render();
-  }
-  function step(d) {
-    i = (i + d + current.photos.length) % current.photos.length;
-    render();
-  }
-  el('prev').addEventListener('click', function () { step(-1); });
-  el('next').addEventListener('click', function () { step(1); });
+  window.photomaps.forEach(function (m) {
+    var root = document.getElementById(m.id);
+    var el = function (name) { return root.querySelector('.photomap-' + name); };
+    var photo = el('photo'), slides = [], at = -1;
 
-  sites.forEach(function (site, k) {
-    var dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'photomap-dot';
-    dot.title = site.name;
-    dot.setAttribute('aria-label', site.name);
-    var at = dots[site.name];
-    if (!at) { console.warn('No map position; run update-gallery.R: ' + site.name); return; }
-    dot.style.left = at.x + '%';
-    dot.style.top = at.y + '%';
-    ['mouseenter', 'focus', 'click'].forEach(function (type) {
-      dot.addEventListener(type, function () { show(site, dot); });
+    // One dot per point, and one list of every photo, ordered north to south
+    m.sites.filter(function (site) {
+      if (!m.dots[site.name]) console.warn('No map position; run update-gallery.R: ' + site.name);
+      return m.dots[site.name];
+    }).sort(function (a, b) {
+      return m.dots[a.name].y - m.dots[b.name].y;
+    }).forEach(function (site) {
+      var dot = document.createElement('button'), first = slides.length;
+      dot.type = 'button';
+      dot.className = 'photomap-dot';
+      dot.title = site.name;
+      dot.setAttribute('aria-label', site.name);
+      dot.style.left = m.dots[site.name].x + '%';
+      dot.style.top = m.dots[site.name].y + '%';
+      ['mouseenter', 'focus', 'click'].forEach(function (type) {
+        dot.addEventListener(type, function () {
+          if (slides[at].site !== site) show(first);
+        });
+      });
+      el('map').appendChild(dot);
+      site.photos.forEach(function (p) { slides.push({ site: site, photo: p, dot: dot }); });
     });
-    el('map').appendChild(dot);
-    if (k === 0) show(site, dot);
+    if (!slides.length) return;
+
+    function show(k) {
+      if (at >= 0) slides[at].dot.classList.remove('is-active');
+      at = (k + slides.length) % slides.length;
+      var s = slides[at];
+      s.dot.classList.add('is-active');
+      el('name').textContent = s.site.name;
+      photo.src = m.base + s.photo.image;
+      photo.alt = s.photo.text.replace(/\*|\\n/g, ' ');
+      showCaption(el('text'), s.photo.text);
+      el('count').textContent = (at + 1) + ' of ' + slides.length;
+
+      var info = m.info[s.photo.image];
+      el('eco').textContent = '';
+      (info ? [info.ecoregion, info.latitude, info.elevation, info.koppen, info.precip] : []).forEach(function (line, n) {
+        if (n) el('eco').appendChild(document.createElement('br'));
+        var part = document.createElement(n ? 'span' : 'strong');
+        part.textContent = line;
+        el('eco').appendChild(part);
+      });
+    }
+    // Move one photo, and fetch the one after it so it appears without a wait
+    function step(d) {
+      show(at + d);
+      new Image().src = m.base + slides[(at + d + slides.length) % slides.length].photo.image;
+    }
+
+    el('prev').addEventListener('click', function () { step(-1); });
+    el('next').addEventListener('click', function () { step(1); });
+
+    // Click the photo for the next one, or swipe it either way
+    var start = null, swiped = false;
+    photo.addEventListener('click', function () {
+      if (!swiped) step(1);
+      swiped = false;
+    });
+    photo.addEventListener('touchstart', function (e) {
+      swiped = false;
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }, { passive: true });
+    photo.addEventListener('touchend', function (e) {
+      if (!start) return;
+      var dx = e.changedTouches[0].clientX - start.clientX;
+      var dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+        swiped = true;
+        step(dx < 0 ? 1 : -1);
+      }
+    });
+
+    show(0);
   });
-})();
+});
 </script>
+{{- end }}

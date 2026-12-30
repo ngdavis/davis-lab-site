@@ -11,13 +11,16 @@
 # koppen: leave blank to use the climate map, or type just the code (e.g. BSk).
 # precip: mean annual precipitation, inches. Leave blank to use WorldClim.
 # Put *asterisks* around scientific names to italicize them.
-# map_lat/map_lon (optional) move only the dot, to separate crowded points.
+# map_lat/map_lon (optional) move only the dot, to separate crowded points (Americas map).
+# maps: under a photo, which map shows it: [montana], or [americas, montana] for both.
+# Without this line the photo is on the Americas map only.
 
 - name: Red Bluff Research Ranch, Montana
   lat: 45.58303195537476
   lon: -111.64702741315678
   photos:
     - image: images/rb_spring_cows.webp
+      maps: [americas, montana]
       ecoregion:
       elevation:
       koppen: BSk
@@ -25,6 +28,7 @@
       text: |-
         Foothill and valley grassland in Madison County in southwestern Montana. This site receives ~16" annual precipitation and is representative of the wetter and more productive rangelands in the biome. This site is dominated by the cool-season bunchgrasses Idaho fescue and bluebunch wheatgrass. Many warm- and cool-season species typical of the mixed grass prairie are present but make up 20% or less of the biomass on most sites.
     - image: images/rb_spring_diets.webp
+      maps: [montana]
       ecoregion:
       elevation:
       koppen: BSk
@@ -32,6 +36,7 @@
       text: |-
         Collecting spring diet samples on native foothill rangeland at Red Bluff Research Ranch.
     - image: images/rb_madison_winter_cows.webp
+      maps: [montana]
       ecoregion:
       elevation:
       koppen: BSk
@@ -39,12 +44,21 @@
       text: |-
         A group of cows grazing above the Madison River in January at Red Bluff Research Ranch.
     - image: images/rb_winter_sheep.webp
+      maps: [montana]
       ecoregion:
       elevation:
       koppen: BSk
       precip: 16
       text: |-
         The Red Bluff sheep flock grazing native rangeland in December.
+    - image: images/rb_winter_blocks_seis.webp
+      maps: [montana]
+      ecoregion:
+      elevation:
+      koppen: BSk
+      precip: 16
+      text: |-
+        Supplementation can be used to achieve several goals beyond just managing nutrition. Here pressed blocks are used to improve the use of rugged terrain by dry cows in the winter.
 
 - name: North slope of the Alaska Range
   lat: 63.49658456808062
@@ -87,6 +101,7 @@
   lon: -105.04575269775358
   photos:
     - image: images/powder_prairie_ws.webp
+      maps: [americas, montana]
       ecoregion: Northern Mixed Prairie
       elevation:
       koppen:
@@ -99,6 +114,7 @@
   lon: -108.287268
   photos:
     - image: images/stovall_range.webp
+      maps: [americas, montana]
       ecoregion: Northern Mixed Prairie
       elevation:
       koppen: BSk
@@ -111,7 +127,7 @@
   lon: -118.292883
   photos:
     - image: images/shep_pass_ca.webp
-      ecoregion:
+      ecoregion: Great Basin Shrub Steppe
       elevation: 6500
       koppen: BSk
       precip: 11
@@ -321,6 +337,7 @@
   lon: -109.62955053634867
   photos:
     - image: images/bears_paw_1.webp
+      maps: [americas, montana]
       ecoregion: Rough Fescue Prairie
       elevation: 4000
       koppen:
