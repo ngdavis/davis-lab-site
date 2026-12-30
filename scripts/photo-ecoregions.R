@@ -110,7 +110,7 @@ local({
   out <- lapply(seq_len(nrow(photos)), function(k) {
     list(
       ecoregion = photos$ecoregion[k],
-      latitude = sprintf("%.2f° %s", abs(photos$lat[k]), if (photos$lat[k] < 0) "S" else "N"),
+      latitude = sprintf("%.1f° %s", abs(photos$lat[k]), if (photos$lat[k] < 0) "S" else "N"),
       elevation = paste(format(photos$elevation[k], big.mark = ",", trim = TRUE), "ft"),
       koppen = sprintf("%s (%s)", photos$koppen[k], koppen_text[k]),
       precip = paste(photos$precip[k], "in annual precipitation")

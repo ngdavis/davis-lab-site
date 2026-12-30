@@ -53,7 +53,9 @@
     el('eco').textContent = '';
     lines.forEach(function (line, k) {
       if (k) el('eco').appendChild(document.createElement('br'));
-      el('eco').appendChild(document.createTextNode(line));
+      var part = document.createElement(k ? 'span' : 'strong');
+      part.textContent = line;
+      el('eco').appendChild(part);
     });
     el('nav').hidden = n < 2;
     el('count').textContent = (i + 1) + ' of ' + n;

@@ -74,7 +74,7 @@ header aside {
 .photomap-dot.is-active { background: #1f4e5f; width: 16px; height: 16px; z-index: 1; }
 @media (min-width: 60em) {
   .photomap { grid-template-columns: 3fr 2fr; }
-  .photomap-panel { height: 56rem; overflow-y: auto; }
+  .photomap-panel { min-height: 60rem; }
 }
 
 /* The banner already shows the page title, so hide the repeat below it.
