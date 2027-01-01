@@ -63,12 +63,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var el = function (name) { return root.querySelector('.photomap-' + name); };
     var photo = el('photo'), slides = [], at = -1;
 
-    // One dot per point, and one list of every photo, ordered north to south
+    // One dot per point, and one list of every photo, in the order of photopoints.yaml
     m.sites.filter(function (site) {
       if (!m.dots[site.name]) console.warn('No map position; run update-gallery.R: ' + site.name);
       return m.dots[site.name];
-    }).sort(function (a, b) {
-      return m.dots[a.name].y - m.dots[b.name].y;
     }).forEach(function (site) {
       var dot = document.createElement('button'), first = slides.length;
       dot.type = 'button';

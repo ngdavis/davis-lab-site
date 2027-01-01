@@ -14,6 +14,82 @@
 # map_lat/map_lon (optional) move only the dot, to separate crowded points (Americas map).
 # maps: under a photo, which map shows it: [montana], or [americas, montana] for both.
 # Without this line the photo is on the Americas map only.
+# Order: the gallery shows photos in the order of this file. Move a whole block to rearrange.
+
+- name: North slope of the Alaska Range
+  lat: 63.49658456808062
+  lon: -150.84908252285368
+  photos:
+    - image: images/denali_overview.webp
+      ecoregion:
+      elevation:
+      koppen:
+      precip:
+      text: |-
+        The rangelands of the interior of Alaska include boreal forest, dominated by species of *Picea* or *Populus*; tundra, dominated by *Salix* and *Alnus* shrubs; and cool season grassland, dominated by the tribes *Poeae* and *Triticeae*. The distribution and occurrence of the three types is driven by soil conditions and the historical disturbance regime. All three are seen in this photo of the north slope of the Alaska Range.
+
+- name: Central Alberta
+  lat: 52.42638300650499
+  lon: -112.8394817603858
+  photos:
+    - image: images/ab_prairie_parkland.webp
+      ecoregion: Prairie Parkland
+      elevation:
+      koppen:
+      precip:
+      text: |-
+        Prairie Parkland in central Alberta during the summer fires of 2025.
+
+- name: Bears Paw Mountains, Montana
+  lat: 48.37575500023851
+  lon: -109.62955053634867
+  photos:
+    - image: images/bears_paw_1.webp
+      maps: [americas, montana]
+      ecoregion: Rough Fescue Prairie
+      elevation: 4000
+      koppen:
+      precip:
+      text: |-
+        One of several island ranges in central Montana, the Bears Paw Mountains (often referred to as the Bear Paws by locals) support relict rough fescue prairie vegetation resulting from Pleistocene glaciations. This type now only occurs along the Rocky Mountain Front to the west and inside of the Prairie Parkland belt to the north. \n\nHerbaceous production often exceeds 2500 lbs/ac and is dominated by plains rough fescue (*Festuca hallii*) and almost always accompanied by the naturalized Kentucky bluegrass (*Poa pratensis*). Other unique species include spike oats (*Helictotrichon hookeri*) and porcupine grass (*Hesperostipa curtiseta*). The draws are dominated by woody species including snowberry (*Symphoricarpos occidentalis*), aspen (*Populus tremuloides*), chokecherry (*Prunus virginiana*), and hawthorn (*Crataegus douglasii*).
+
+- name: Sweet Grass Hills, Montana
+  lat: 48.95898594385555
+  lon: -111.44613079903922
+  photos:
+    - image: images/sweet_grass_hills_1.webp
+      maps: [montana]
+      ecoregion: Northern Mixed Prairie
+      elevation: 4000
+      koppen:
+      precip:
+      text: |-
+        The dry prairies of north-central Montana receive 10-12" annual precipitation and superficially resemble the shortgrass prairie of the high plains, however, they are best categorized as a dry variant of the mixed grass prairie. Similar to the shortgrass prairie, blue grama (*Bouteloua gracilis*) and western wheatgrass (*Pascopyrum smithii*) are common, however, buffalo grass (*Buchloe dactyloides*), characteristic of the shortgrass prairie, is absent, and the cool-season bunchgrasses characteristic of the mixed grass prairie, such as bluebunch wheatgrass (*Pseudoroegneria spicata*) and needle-and-thread (*Hesperostipa comata*), are present. Similar to the Bears Paw Mountains 100 miles east, the slopes of the Sweet Grass Hills receive 16-22" annual precipitation and also support rough fescue prairie.
+
+- name: North slope of the Highwood Mountains, Montana
+  lat: 47.556699
+  lon: -110.371213
+  photos:
+    - image: images/square_butte_1.webp
+      maps: [montana]
+      ecoregion:
+      elevation: 5700
+      koppen:
+      precip:
+      lat: 47.476052019629655
+      lon: -110.2444931568185
+      text: |-
+        Despite its innocuous appearance to the casual passerby, this is a site of major historical importance and ecological diversity. During the Pleistocene, glacial advance reached the Highwood Mountains, pushing the Missouri River south and eventually forming an ice dam. When the dam broke, the water carved the Shonkin Sag, Lost Lake, and the other depressions just north of here, eventually forcing the river on a new path cutting the Missouri River breaks to the east as well. Within just a few miles there is a sharp transition from unglaciated prairie, glaciated prairie, foothill grassland, and Rocky Mountain forest.
+    - image: images/lost_lake.webp
+      maps: [montana]
+      ecoregion:
+      elevation: 3500
+      koppen:
+      precip:
+      lat: 47.63734557298285
+      lon: -110.49793271074059
+      text: |-
+        Despite its innocuous appearance to the casual passerby, this is a site of major historical importance and ecological diversity. During the Pleistocene, glacial advance reached the Highwood Mountains, pushing the Missouri River south and eventually forming an ice dam. When the dam broke, the water carved the Shonkin Sag, Lost Lake, and the other depressions just north of here, eventually forcing the river on a new path cutting the Missouri River breaks to the east as well. Within just a few miles there is a sharp transition from unglaciated prairie, glaciated prairie, foothill grassland, and Rocky Mountain forest.
 
 - name: Red Bluff Research Ranch, Montana
   lat: 45.58303195537476
@@ -60,29 +136,44 @@
       text: |-
         Supplementation can be used to achieve several goals beyond just managing nutrition. Here pressed blocks are used to improve the use of rugged terrain by dry cows in the winter.
 
-- name: North slope of the Alaska Range
-  lat: 63.49658456808062
-  lon: -150.84908252285368
+- name: Pryor, Montana
+  lat: 45.552316
+  lon: -108.287268
   photos:
-    - image: images/denali_overview.webp
-      ecoregion:
+    - image: images/stovall_range.webp
+      maps: [americas, montana]
+      ecoregion: Northern Mixed Prairie
       elevation:
-      koppen:
+      koppen: BSk
       precip:
       text: |-
-        The rangelands of the interior of Alaska include boreal forest, dominated by species of *Picea* or *Populus*; tundra, dominated by *Salix* and *Alnus* shrubs; and cool season grassland, dominated by the tribes *Poeae* and *Triticeae*. The distribution and occurrence of the three types is driven by soil conditions and the historical disturbance regime. All three are seen in this photo of the north slope of the Alaska Range.
+        Transitional rangeland in southcentral Montana north of the Pryor Mountains. Here the mixed grass prairie begins to give way to the foothill ranges of the Rocky Mountains.
 
-- name: Central Alberta
-  lat: 52.42638300650499
-  lon: -112.8394817603858
+- name: Powderville, Montana
+  lat: 45.666259761133325
+  lon: -105.04575269775358
   photos:
-    - image: images/ab_prairie_parkland.webp
-      ecoregion: Prairie Parkland
+    - image: images/powder_prairie_ws.webp
+      maps: [montana]
+      ecoregion: Northern Mixed Prairie
       elevation:
       koppen:
       precip:
       text: |-
-        Prairie Parkland in central Alberta during the summer fires of 2025.
+        Mixed grass prairie in the unglaciated plains of eastern Montana near Powderville. While containing the typical complement of species, this area had a particularly high concentration of warm-season species. The tall straw-colored grass in the foreground is sand bluestem, a native warm-season plant, not often encountered and restricted to sandy soils. The red vegetation covering the hillslopes in the background is little bluestem, also a native warm-season grass, but one that has increased across eastern Montana over the last half century and a source of chagrin for ranchers due to its low palatability outside of the growing season.
+
+- name: Wibaux, Montana
+  lat: 47.31575423390345
+  lon: -104.30585009540953
+  photos:
+    - image: images/wibaux_prairie_1.webp
+      maps: [montana]
+      ecoregion: Northern Mixed Prairie
+      elevation: 2200
+      koppen:
+      precip:
+      text: |-
+        As illustrated above, the establishment of grazing lawns, or closely cropped vegetation, is not limited to grazing by cattle or any species of livestock in the US, but is a natural component of large herbivore grazing around the world. In many cases, it is integral to the resilience of an ecosystem by creating heterogeneity in plant structure and community composition, fostering plant and animal biodiversity. The key to managing the community for health and long-term stability is understanding the life history of the species in the community, then adjusting grazing management to achieve appropriate intensity and frequency of defoliation at the individual plant level and the areal pattern of defoliation at the community level.
 
 - name: Little Missouri Badlands, North Dakota
   lat: 47.01035160597176
@@ -96,31 +187,79 @@
       text: |-
         Mixed grass prairie of the Little Missouri Badlands of North Dakota.
 
-- name: Powderville, Montana
-  lat: 45.666259761133325
-  lon: -105.04575269775358
+- name: Northern Minnesota
+  lat: 46.94288743846409
+  lon: -93.78591845868166
   photos:
-    - image: images/powder_prairie_ws.webp
-      maps: [americas, montana]
-      ecoregion: Northern Mixed Prairie
-      elevation:
+    - image: images/mn_woods.webp
+      ecoregion: Western Great Lakes Forest
+      elevation: 1200
       koppen:
       precip:
       text: |-
-        Mixed grass prairie in the unglaciated plains of eastern Montana near Powderville. While containing the typical complement of species, this area had a particularly high concentration of warm-season species. The tall straw-colored grass in the foreground is sand bluestem, a native warm-season plant, not often encountered and restricted to sandy soils. The red vegetation covering the hillslopes in the background is little bluestem, also a native warm-season grass, but one that has increased across eastern Montana over the last half century and a source of chagrin for ranchers due to its low palatability outside of the growing season.
+        Just as herbivore morphology determines diet, so vegetation physiognomy determines herbivore community assemblage. The north woods of Minnesota have a humid temperate climate that produces an abundance of shrubs and trees, some forbs, and little to no graminoids. The only herbivores capable of exploiting the resources here are concentrate selectors and other browsers. In North America, this means white-tailed deer and, to some extent, moose. Historically bison, and presently cattle, co-occur with the tallgrass prairie but cease at the forest transition approximately 100 miles west of here.
 
-- name: Pryor, Montana
-  lat: 45.552316
-  lon: -108.287268
+- name: Black Hills, South Dakota
+  lat: 43.734825542605634
+  lon: -103.71256326757349
   photos:
-    - image: images/stovall_range.webp
-      maps: [americas, montana]
-      ecoregion: Northern Mixed Prairie
-      elevation:
+    - image: images/black_hills_savanna_1.webp
+      ecoregion: Middle Rockies
+      elevation: 5500
+      koppen:
+      precip:
+      text: |-
+        The Black Hills uplift functions as the easternmost extension of the Rocky Mountains. Most of the area occurs as Ponderosa pine woodland and savanna with scattered parkland. Depending on the elevation, the understory is a productive mix of warm and cool season species, dominated by grasses with a large forb component. This is similar to more mesic areas of the surrounding mixed grass prairie. Similar types occur in the broken hills of southcentral and southeastern Montana. Where the density of trees is managed and the issues with pine needle abortion are controlled, this is excellent cattle country.
+
+- name: Grand Teton, Wyoming
+  lat: 43.8066459136407
+  lon: -110.53072343228673
+  map_lat: 43.0
+  map_lon: -110.6
+  photos:
+    - image: images/teton_bison_2.webp
+      ecoregion: Middle Rockies
+      elevation: 7000
+      koppen:
+      precip:
+      text: |-
+        As in most cases, the function of a thing can be ascertained by its form. For large herbivores, their diet, behavior, and role in an ecosystem can largely be predicted by close study of their morphology. Bison and cattle have similar morphology and thus function in a similar way. The primary differences between them are neurological, in part due to their environment of origin, but primarily due to the fact that the latter are domesticated whereas the former are not.
+
+- name: Laramie, Wyoming
+  lat: 41.29374454063597
+  lon: -106.11287054463457
+  photos:
+    - image: images/shortgrass_laramie.webp
+      ecoregion: Shortgrass Prairie
+      elevation: 8000
       koppen: BSk
       precip:
       text: |-
-        Transitional rangeland in southcentral Montana north of the Pryor Mountains. Here the mixed grass prairie begins to give way to the foothill ranges of the Rocky Mountains.
+        The high plains of eastern Wyoming, Colorado, and New Mexico support true shortgrass prairie vegetation. Low rainfall, high evapotranspiration, and high historic grazing pressure result in a plant community dominated by short rhizomatous or stoloniferous species such as blue grama, western wheatgrass, and buffalo grass. The plains of eastern Montana, the western Dakotas, and the southern prairie provinces of Canada are best classified as a type of mixed grass prairie. They support many of the same species as the shortgrass prairie but include a more diverse mix of mid-height grasses, bunchgrasses, and cool-season species.
+
+- name: Southwestern Oklahoma
+  lat: 34.71894842596333
+  lon: -98.56026332332972
+  photos:
+    - image: images/longhorn_ok.webp
+      ecoregion: Southern Mixed Prairie
+      elevation: 1500
+      koppen:
+      precip:
+      text: |-
+        In the mid-19th century, after the extirpation of bison from the southern plains and before the land rush that would befall the region later in the century, locally-adapted criollo cattle thrived and populations boomed. These were the source population from which ranches throughout the plains and desert southwest were initially stocked.
+
+- name: Mount Nebo, Utah
+  lat: 39.80417816803415
+  lon: -111.69043966841888
+  photos:
+    - image: images/nebo_brush.webp
+      ecoregion: Wasatch and Uinta Mountains
+      elevation: 8500
+      koppen:
+      precip: 26
+      text: |-
+        The mountain brush biome occurs in the southern Rocky Mountains and eastern Sierra Nevada above pinon-juniper woodlands and below coniferous forest. North of here, in the middle and northern Rockies of Idaho, Wyoming and Montana, the climate is cooler and there is less evapotranspiration. Coniferous forest begins at lower elevations and the sagebrush steppe or prairie transitions directly into it. Here, on the east slope of Mount Nebo in central Utah, the mountain brush type doesn't give way to coniferous forest until above 8,000'.
 
 - name: Eastern Sierra Nevada, California
   lat: 36.666446
@@ -228,6 +367,20 @@
       text: |-
         Vicunas in the Chiric Reserve near Cerro de Pasco. The reserve has no livestock so all grazing is from the vicunas. Note that despite the absence of livestock grazing, the plant community continues to form the typical two-strata physiognomy. Continuous grazing by vicunas maintains the lower stratum, however, the small population results in relatively low overall grazing pressure so the majority of the community is comprised of upper stratum plants.
 
+- name: Machu Picchu, Peru
+  lat: -13.16256303273253
+  lon: -72.54563251622663
+  map_lat: -12.4
+  map_lon: -73.4
+  photos:
+    - image: images/machu_picchu_llama.webp
+      ecoregion:
+      elevation: 8000
+      koppen:
+      precip:
+      text: |-
+        Despite being commonly portrayed as a high elevation site, Machu Picchu is rather low elevation for Peru. Sitting at 8,000', it is in the yungas, a subtropical moist forest, far below the 10-17,000' puna to the south and west. Herbaceous species only persist where woody plants are actively cleared, such as on the terraces pictured here. Species include *Andropogon*, *Sporobolus*, and *Muhlenbergia*.
+
 - name: Cusco, Peru
   lat: -13.869256973823669
   lon: -71.28966559541796
@@ -279,104 +432,3 @@
       precip:
       text: |-
         Angus cows grazing in a monte ribereño community along the Santa Lucia river in southern Uruguay. Woodlands such as this occur along rivers and streams in the otherwise more open Campos.
-
-- name: Machu Picchu, Peru
-  lat: -13.16256303273253
-  lon: -72.54563251622663
-  map_lat: -12.4
-  map_lon: -73.4
-  photos:
-    - image: images/machu_picchu_llama.webp
-      ecoregion:
-      elevation: 8000
-      koppen:
-      precip:
-      text: |-
-        Despite being commonly portrayed as a high elevation site, Machu Picchu is rather low elevation for Peru. Sitting at 8,000', it is in the yungas, a subtropical moist forest, far below the 10-17,000' puna to the south and west. Herbaceous species only persist where woody plants are actively cleared, such as on the terraces pictured here. Species include *Andropogon*, *Sporobolus*, and *Muhlenbergia*.
-
-- name: Black Hills, South Dakota
-  lat: 43.734825542605634
-  lon: -103.71256326757349
-  photos:
-    - image: images/black_hills_savanna_1.webp
-      ecoregion: Middle Rockies
-      elevation: 5500
-      koppen:
-      precip:
-      text: |-
-        The Black Hills uplift functions as the easternmost extension of the Rocky Mountains. Most of the area occurs as Ponderosa pine woodland and savanna with scattered parkland. Depending on the elevation, the understory is a productive mix of warm and cool season species, dominated by grasses with a large forb component. This is similar to more mesic areas of the surrounding mixed grass prairie. Similar types occur in the broken hills of southcentral and southeastern Montana. Where the density of trees is managed and the issues with pine needle abortion are controlled, this is excellent cattle country.
-
-- name: Laramie, Wyoming
-  lat: 41.29374454063597
-  lon: -106.11287054463457
-  photos:
-    - image: images/shortgrass_laramie.webp
-      ecoregion: Shortgrass Prairie
-      elevation: 8000
-      koppen: BSk
-      precip:
-      text: |-
-        The high plains of eastern Wyoming, Colorado, and New Mexico support true shortgrass prairie vegetation. Low rainfall, high evapotranspiration, and high historic grazing pressure result in a plant community dominated by short rhizomatous or stoloniferous species such as blue grama, western wheatgrass, and buffalo grass. The plains of eastern Montana, the western Dakotas, and the southern prairie provinces of Canada are best classified as a type of mixed grass prairie. They support many of the same species as the shortgrass prairie but include a more diverse mix of mid-height grasses, bunchgrasses, and cool-season species.
-
-- name: Grand Teton, Wyoming
-  lat: 43.8066459136407
-  lon: -110.53072343228673
-  map_lat: 43.0
-  map_lon: -110.6
-  photos:
-    - image: images/teton_bison_2.webp
-      ecoregion: Middle Rockies
-      elevation: 7000
-      koppen:
-      precip:
-      text: |-
-        As in most cases, the function of a thing can be ascertained by its form. For large herbivores, their diet, behavior, and role in an ecosystem can largely be predicted by close study of their morphology. Bison and cattle have similar morphology and thus function in a similar way. The primary differences between them are neurological, in part due to their environment of origin, but primarily due to the fact that the latter are domesticated whereas the former are not.
-
-- name: Bears Paw Mountains, Montana
-  lat: 48.37575500023851
-  lon: -109.62955053634867
-  photos:
-    - image: images/bears_paw_1.webp
-      maps: [americas, montana]
-      ecoregion: Rough Fescue Prairie
-      elevation: 4000
-      koppen:
-      precip:
-      text: |-
-        One of several island ranges in central Montana, the Bears Paw Mountains (often referred to as the Bear Paws by locals) support relict rough fescue prairie vegetation resulting from Pleistocene glaciations. This type now only occurs along the Rocky Mountain Front to the west and inside of the Prairie Parkland belt to the north. \n\nHerbaceous production often exceeds 2500 lbs/ac and is dominated by plains rough fescue (*Festuca hallii*) and almost always accompanied by the naturalized Kentucky bluegrass (*Poa pratensis*). Other unique species include spike oats (*Helictotrichon hookeri*) and porcupine grass (*Hesperostipa curtiseta*). The draws are dominated by woody species including snowberry (*Symphoricarpos occidentalis*), aspen (*Populus tremuloides*), chokecherry (*Prunus virginiana*), and hawthorn (*Crataegus douglasii*).
-
-- name: Mount Nebo, Utah
-  lat: 39.80417816803415
-  lon: -111.69043966841888
-  photos:
-    - image: images/nebo_brush.webp
-      ecoregion: Wasatch and Uinta Mountains
-      elevation: 8500
-      koppen:
-      precip: 26
-      text: |-
-        The mountain brush biome occurs in the southern Rocky Mountains and eastern Sierra Nevada above pinon-juniper woodlands and below coniferous forest. North of here, in the middle and northern Rockies of Idaho, Wyoming and Montana, the climate is cooler and there is less evapotranspiration. Coniferous forest begins at lower elevations and the sagebrush steppe or prairie transitions directly into it. Here, on the east slope of Mount Nebo in central Utah, the mountain brush type doesn't give way to coniferous forest until above 8,000'.
-
-- name: Northern Minnesota
-  lat: 46.94288743846409
-  lon: -93.78591845868166
-  photos:
-    - image: images/mn_woods.webp
-      ecoregion: Western Great Lakes Forest
-      elevation: 1200
-      koppen:
-      precip:
-      text: |-
-        Just as herbivore morphology determines diet, so vegetation physiognomy determines herbivore community assemblage. The north woods of Minnesota have a humid temperate climate that produces an abundance of shrubs and trees, some forbs, and little to no graminoids. The only herbivores capable of exploiting the resources here are concentrate selectors and other browsers. In North America, this means white-tailed deer and, to some extent, moose. Historically bison, and presently cattle, co-occur with the tallgrass prairie but cease at the forest transition approximately 100 miles west of here.
-
-- name: Southwestern Oklahoma
-  lat: 34.71894842596333
-  lon: -98.56026332332972
-  photos:
-    - image: images/longhorn_ok.webp
-      ecoregion: Southern Mixed Prairie
-      elevation: 1500
-      koppen:
-      precip:
-      text: |-
-        In the mid-19th century, after the extirpation of bison from the southern plains and before the land rush that would befall the region later in the century, locally-adapted criollo cattle thrived and populations boomed. These were the source population from which ranches throughout the plains and desert southwest were initially stocked.

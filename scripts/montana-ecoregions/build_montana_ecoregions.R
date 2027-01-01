@@ -6,6 +6,7 @@
 #   Mixed Level IV units ("mlra" in that table): decided by the 2006 MLRAs, where
 #           44 (Northern Rocky Mountain Valleys) and 46 (Northern Rocky Mountain
 #           Foothills) count as valley and foothill grassland
+#   NW Montana and northern Idaho valleys: all of MLRA 44, whatever Level IV says
 #   SE British Columbia valleys: Canadian ecodistricts (National Ecological
 #           Framework, Agriculture and Agri-Food Canada), saved in sources/
 #
@@ -87,6 +88,11 @@ eco[is_mountain] <- ifelse(grepl("^(15|41)", l4[is_mountain]), north, south)
 
 eco[ecodistrict %in% canada_valleys] <- foothill
 
+# All 2006 MLRA 44 (Northern Rocky Mountain Valleys) within the Northern Rockies:
+# northern Idaho, the lower Clark Fork, and the valleys near Libby
+north_valleys <- mlra %in% "44" & eco %in% north
+eco[north_valleys] <- foothill
+
 # Split the northern plains at the glacial limit
 plains <- eco %in% short
 glaciated <- l3 %in% c("Northwestern Glaciated Plains", "Aspen Parkland/Northern Glaciated Plains")
@@ -97,7 +103,7 @@ r <- grid
 key <- sort(unique(eco[!is.na(eco)]))
 values(r) <- match(eco, key)
 r <- sieve(r, threshold = smallest * 1e6 / cell^2, directions = 4)
-small <- l4 %in% keep_small & !is.na(eco)
+small <- (l4 %in% keep_small | north_valleys) & !is.na(eco) # peaks and narrow valleys
 r[small] <- match(eco[small], key)
 p <- st_as_sf(as.polygons(r, dissolve = TRUE))
 names(p)[1] <- "id"

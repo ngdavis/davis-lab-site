@@ -14,7 +14,7 @@ Click or swipe the photo to move through the gallery, or choose a point on the m
 
 {{< photomap >}}
 
-## Ranch Management and Research in Montana
+## Rangelands of Montana
 
 {{< photomap "montana" >}}
 
