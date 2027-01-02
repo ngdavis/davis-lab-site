@@ -1,4 +1,5 @@
-# Looks up the WWF/RESOLVE (2017) ecoregion for every photo in data/photopoints.yaml and writes
+# Looks up the WWF/RESOLVE (2017) ecoregion (or, in the Montana valleys and foothills, our own
+# layer) for every photo in data/photopoints.yaml and writes
 # data/ecoregions.yaml. Also places each dot on the projected map and writes
 # data/dots.yaml. The gallery reads both; do not edit them by hand.
 # Run from the site folder (davis-lab-v2).
@@ -40,9 +41,24 @@ local({
     message("Nearest ecoregion used (check coordinates): ",
             paste(photos$image[missed], collapse = ", "))
   }
+  found <- wwf$ECO_NAME[row]
+
+  # WWF has one valley and foothill grassland; the Montana layer splits it in four.
+  # Points there take the nearest of the four
+  valley <- which(found == "Montana Valley and Foothill grasslands")
+  if (length(valley)) {
+    montana <- sf::st_read(file.path(site, "scripts/montana-ecoregions/montana_ecoregions.gpkg"), quiet = TRUE)
+    montana <- montana[montana$ecoregion %in% c(
+      "Northern Rocky Mountain Valley Grasslands", "Northern Foothill and Valley Grasslands",
+      "Southern Foothill and Valley Grasslands", "Intermontane Sagebrush Valleys"
+    ), ]
+    closest <- sf::st_nearest_feature(sf::st_transform(pts[valley, ], sf::st_crs(montana)), montana)
+    found[valley] <- montana$ecoregion[closest]
+  }
+
   # An "ecoregion:" filled in on the photo replaces the map lookup
   manual <- !is.na(photos$override) & nzchar(trimws(photos$override))
-  photos$ecoregion <- ifelse(manual, photos$override, wwf$ECO_NAME[row])
+  photos$ecoregion <- ifelse(manual, photos$override, found)
   photos$source <- ifelse(manual, "manual", "map")
 
   # Elevation: the yaml value, otherwise looked up from the coordinates

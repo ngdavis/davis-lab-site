@@ -16,7 +16,10 @@ ylim <- c(-385000, 355000)
 colours <- c(
   "Northern Rockies conifer forests"            = "#6b9480",
   "South Central Rockies forests"              = "#86a98c",
-  "Montana Valley and Foothill grasslands"     = "#d9c27a",
+  "Northern Rocky Mountain Valley Grasslands" = "#c3b56f",
+  "Northern Foothill and Valley Grasslands"   = "#d3ac58",
+  "Southern Foothill and Valley Grasslands"   = "#e3c679",
+  "Intermontane Sagebrush Valleys"            = "#bf9675",
   "Glaciated northern plains"                  = "#d3d9ab",
   "Unglaciated northern plains"                = "#ece0a0",
   "Canadian Aspen forests and parklands"       = "#a3bd85",

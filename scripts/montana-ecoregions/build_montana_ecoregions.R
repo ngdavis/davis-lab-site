@@ -1,4 +1,4 @@
-# Builds a Montana-centered ecoregion layer from five published maps.
+# Builds a Montana-centered ecoregion layer from six published maps.
 #
 #   Base:   WWF/RESOLVE terrestrial ecoregions, 2017 edition
 #   Plains: split at the glacial limit using CEC/EPA Level III
@@ -9,6 +9,7 @@
 #   NW Montana and northern Idaho valleys: all of MLRA 44, whatever Level IV says
 #   SE British Columbia valleys: Canadian ecodistricts (National Ecological
 #           Framework, Agriculture and Agri-Food Canada), saved in sources/
+#   Continental Divide: USGS Watershed Boundary Dataset (region 17 is the Columbia)
 #
 #
 # To change a decision, edit the class column of level4_rules.csv
@@ -16,7 +17,8 @@
 # Level IV stops at the border, so Canada uses WWF and Level III, plus the ecodistricts below.
 #
 # The source maps are read from GIS Layers. Output, in this folder:
-# montana_ecoregions.gpkg and montana_ecoregions_preview.png.
+# montana_ecoregions.gpkg, montana_ecoregions_alternative.gpkg (a different split of
+# the grasslands, not on the website), and montana_ecoregions_preview.png.
 # Then run scripts/make-basemap-montana.R to redraw the website map.
 
 library(sf)
@@ -60,6 +62,7 @@ l3   <- on_grid(file.path(gis, "NA Ecoregions/CEC_Level3/NA_CEC_Eco_Level3.shp")
 l4   <- on_grid(file.path(gis, "NA Ecoregions/US_Level4/us_eco_l4_no_st.shp"), "US_L4CODE")
 mlra <- on_grid(file.path(gis, "MLRA/MLRA_42_2006/mlra_v42.gpkg"), "MLRARSYM")
 ecodistrict <- on_grid(file.path(out, "sources/canada_ecodistricts.gpkg"), "ecodistrict")
+basin <- on_grid(file.path(gis, "Hydrology/2026/WBD_Shapefiles/WBDHU2.shp"), "huc2")
 
 north    <- "Northern Rockies conifer forests"
 south    <- "South Central Rockies forests"
@@ -98,20 +101,80 @@ plains <- eco %in% short
 glaciated <- l3 %in% c("Northwestern Glaciated Plains", "Aspen Parkland/Northern Glaciated Plains")
 eco[plains] <- ifelse(glaciated[plains], "Glaciated northern plains", "Unglaciated northern plains")
 
+# Split the valley and foothill grasslands into four.
+#   Western: west of the divide, starting at the MLRA 44 boundary just west of Butte
+#   Sagebrush: southwest Montana and central Idaho, by Level IV unit
+#   Northern and southern: the rest, split about where rough fescue drops out, on
+#     a line through Butte, Toston and Ringling, then along the southern edge of
+#     the Judith Basin Grassland to Harlowton
+western   <- "Northern Rocky Mountain Valley Grasslands"
+northern  <- "Northern Foothill and Valley Grasslands"
+southern  <- "Southern Foothill and Valley Grasslands"
+sagebrush <- "Intermontane Sagebrush Valleys"
+
+lonlat <- sf_project(crs, "EPSG:4326", xyFromCell(grid, seq_len(ncell(grid))))
+lon <- lonlat[, 1]
+lat <- lonlat[, 2]
+grassland <- eco %in% foothill
+pacific <- basin %in% "17" | ecodistrict %in% canada_valleys # west of the divide
+central_idaho <- pacific & lat < 45.7
+
+# Butte is west of the divide but outside MLRA 44, so it follows its Level IV unit
+sage_units <- c("17aa", "17ab", "17ac", "17af")
+butte <- pacific & !central_idaho & !mlra %in% "44" &
+  (l4 %in% sage_units | (lon > -112.75 & lat < 46.15))
+
+# The hills between Norris and the Gallatin, around Red Bluff, are mapped with the
+# sagebrush units (17ab) but go with the Gallatin
+hills <- st_read(file.path(gis, "NA Ecoregions/US_Level4/us_eco_l4_no_st.shp"), quiet = TRUE)
+hills <- st_make_valid(hills[hills$US_L4CODE == "17ab", "US_L4CODE"]) |>
+  st_cast("MULTIPOLYGON") |>
+  st_cast("POLYGON", warn = FALSE) |>
+  st_transform(crs)
+red_bluff <- st_transform(st_sfc(st_point(c(-111.647, 45.583)), crs = 4326), crs)
+hills <- hills[lengths(st_intersects(hills, red_bluff)) > 0, ]
+stopifnot(nrow(hills) == 1)
+red_bluff_hills <- !is.na(values(rasterize(vect(hills), grid))[, 1])
+
+judith <- l4 %in% "43m" & lon > -110.81 & lon < -109.7 & lat < 46.8 # its southern arm
+edge <- aggregate(lat ~ x, data.frame(lat = lat[judith], x = round(lon[judith], 2)), min)
+line <- approx(
+  x = c(-112.53, -111.44, -110.81, edge$x), # Butte, Toston, Ringling, Judith Basin
+  y = c(46.00, 46.17, 46.27, edge$lat),
+  xout = lon, rule = 2
+)$y
+line[lon >= -109.7] <- 46.2 # east of Harlowton the two are well apart
+
+split <- ifelse(lat >= line | l4 %in% "43m", northern, southern)
+split[(l4 %in% sage_units & !red_bluff_hills) | central_idaho | butte] <- sagebrush
+split[pacific & !central_idaho & !butte] <- western
+
+# An alternative, saved but not used on the website: valleys within the Middle
+# Rockies (Level III 17) against foothills on the plains side, split at the divide
+alternative <- ifelse(grepl("^17", l4) & !l4 %in% "17t", "Intermountain Valley Grasslands", "Foothill Grasslands")
+alternative[central_idaho] <- "Intermountain Valley Grasslands"
+alternative[pacific & !central_idaho] <- "Western Valley Grasslands"
+
 # Grid to polygons: remove specks, then simplify so shared edges stay shared
-r <- grid
-key <- sort(unique(eco[!is.na(eco)]))
-values(r) <- match(eco, key)
-r <- sieve(r, threshold = smallest * 1e6 / cell^2, directions = 4)
-small <- (l4 %in% keep_small | north_valleys) & !is.na(eco) # peaks and narrow valleys
-r[small] <- match(eco[small], key)
-p <- st_as_sf(as.polygons(r, dissolve = TRUE))
-names(p)[1] <- "id"
-p$ecoregion <- key[p$id]
-p <- rmapshaper::ms_simplify(p["ecoregion"], keep = 0.12, weighting = 0.9, keep_shapes = TRUE)
-p <- st_make_valid(p)
-p$area_km2 <- round(as.numeric(st_area(p)) / 1e6)
+to_polygons <- function(eco) {
+  r <- grid
+  key <- sort(unique(eco[!is.na(eco)]))
+  values(r) <- match(eco, key)
+  r <- sieve(r, threshold = smallest * 1e6 / cell^2, directions = 4)
+  small <- (l4 %in% keep_small | north_valleys) & !is.na(eco) # peaks and narrow valleys
+  r[small] <- match(eco[small], key)
+  p <- st_as_sf(as.polygons(r, dissolve = TRUE))
+  names(p)[1] <- "id"
+  p$ecoregion <- key[p$id]
+  p <- rmapshaper::ms_simplify(p["ecoregion"], keep = 0.12, weighting = 0.9, keep_shapes = TRUE)
+  p <- st_make_valid(p)
+  p$area_km2 <- round(as.numeric(st_area(p)) / 1e6)
+  p
+}
+p <- to_polygons(ifelse(grassland, split, eco))
 st_write(p, file.path(out, "montana_ecoregions.gpkg"), delete_dsn = TRUE, quiet = TRUE)
+st_write(to_polygons(ifelse(grassland, alternative, eco)),
+         file.path(out, "montana_ecoregions_alternative.gpkg"), delete_dsn = TRUE, quiet = TRUE)
 
 # Preview
 borders <- rnaturalearth::ne_download(
@@ -128,9 +191,10 @@ places <- data.frame(
   st_as_sf(coords = c("lon", "lat"), crs = 4326) |>
   st_transform(crs)
 
-main <- c("#5f8a77", "#7da287", "#d9c27a", "#c9d3a0", "#ece0a0")
-names(main) <- c(north, south, foothill, "Glaciated northern plains", "Unglaciated northern plains")
-others <- setdiff(key, names(main))
+main <- c("#5f8a77", "#7da287", "#a99bc4", "#d99a2b", "#f0d264", "#b5573c", "#c9d3a0", "#f4efcf")
+names(main) <- c(north, south, western, northern, southern, sagebrush,
+                 "Glaciated northern plains", "Unglaciated northern plains")
+others <- setdiff(p$ecoregion, names(main))
 fills <- c(main, setNames(hcl.colors(length(others), "Pastel 1"), others))
 
 preview <- ggplot(p) +
